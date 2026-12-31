@@ -51,6 +51,8 @@ Needs Home Assistant 2026.12 or newer.
 
 - Home Assistant stores your UTE password unencrypted, like it does for most integrations. Anyone who can read its files
   or backups can read the password. It is only ever sent to UTE's own login address.
+- UTE is slow, so it takes a few minutes until the past year shows up.
+- Other people's accounts are left out unless UTE lets you see their usage.
 - It signs in every 6 hours and only reads.
 - UTE says that *punta* doesn't apply on holidays, but not which ones. This uses 1 January, 1 May, 18 July, 25 August
   and 25 December.

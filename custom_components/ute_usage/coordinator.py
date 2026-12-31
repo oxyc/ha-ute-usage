@@ -65,14 +65,23 @@ class UsageCoordinator(DataUpdateCoordinator[dict[str, Account]]):
         try:
             await self._client.login()
             accounts = await self._client.accounts()
-            for account in accounts:
-                for meter in account.meters:
-                    await self._import(meter)
         except InvalidLogin as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except UteError as err:
             raise UpdateFailed(str(err)) from err
+        # UTE needs about 10 seconds for a month of hours, so the first year takes minutes
+        self.config_entry.async_create_background_task(
+            self.hass, self._import_all(accounts), f"{DOMAIN} hourly usage"
+        )
         return {account.id: account for account in accounts}
+
+    async def _import_all(self, accounts: list[Account]) -> None:
+        for account in accounts:
+            for meter in account.meters:
+                try:
+                    await self._import(meter)
+                except UteError as err:
+                    _LOGGER.warning("Can't update the hourly usage: %s", err)
 
     async def _import(self, meter: Meter) -> None:
         recorder = get_instance(self.hass)

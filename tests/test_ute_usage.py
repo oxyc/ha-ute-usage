@@ -39,6 +39,7 @@ class FakeUte:
         self.mock = mock
         self.password = "secret"
         self.tariff = "TRT"
+        self.hours_fail = False
         self.yesterday = dt_util.now(URUGUAY).date() - timedelta(days=1)
         self.usage: dict[date, list[float | None]] = {
             self.yesterday - timedelta(days=days): [1.0] * 24 for days in range(40)
@@ -56,8 +57,15 @@ class FakeUte:
             "accountId": "111",
             "alias": "Casa",
             "address": "EJEMPLO 1234, 1234  , MONTEVIDEO, MONTEVIDEO",
+            "isAuthorized": True,
         }
-        self.mock.get(f"{API}/accounts", json=[account])
+        not_allowed = {
+            "accountId": "999",
+            "alias": "Configure el nombre",
+            "address": "Cuenta de terceros",
+            "isAuthorized": False,
+        }
+        self.mock.get(f"{API}/accounts", json=[account, not_allowed])
         self.mock.post(
             f"{API}/accounts/consumption/simulation",
             json={
@@ -93,6 +101,8 @@ class FakeUte:
         return AiohttpClientMockResponse(method, url, json=[service, no_smart_meter])
 
     async def curve(self, method: str, url: Any, data: Any) -> AiohttpClientMockResponse:
+        if self.hours_fail:
+            return AiohttpClientMockResponse(method, url, status=500)
         start, end = (date.fromisoformat(day) for day in url.path.split("/")[-2:])
         points = [
             {
@@ -132,6 +142,7 @@ async def entry(hass: HomeAssistant, ute: FakeUte) -> MockConfigEntry:
 
 async def stored(hass: HomeAssistant) -> dict[str, dict[datetime, float]]:
     """Return the kWh of every hour in every band, after checking that the totals add up."""
+    await hass.async_block_till_done(wait_background_tasks=True)
     await async_wait_recording_done(hass)
     found = await get_instance(hass).async_add_executor_job(
         statistics_during_period,
@@ -234,6 +245,22 @@ async def test_later_corrections(
     # Reading the same again changes nothing
     await entry.runtime_data.async_refresh()
     assert await stored(hass) == second
+
+
+async def test_hours_fail_at_first(
+    hass: HomeAssistant, ute: FakeUte, caplog: pytest.LogCaptureFixture
+) -> None:
+    ute.hours_fail = True
+    entry = MockConfigEntry(domain=DOMAIN, data=LOGIN_DATA)
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert hass.states.get(USED).state == "314.613"
+    assert "Can't update the hourly usage: UTE answered with status 500" in caplog.text
+
+    ute.hours_fail = False
+    await entry.runtime_data.async_refresh()
+    assert total(await stored(hass)) == 40 * 24
 
 
 async def test_ute_goes_down_and_comes_back(

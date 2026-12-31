@@ -108,9 +108,16 @@ class UteClient:
                 self._token = (await response.json())["access_token"]
 
     async def accounts(self) -> list[Account]:
-        """Return all accounts of this login."""
+        """Return the accounts of this login.
+
+        Somebody else's account can be on the list without permission to see its usage.
+        """
         with _ute_errors():
-            return [await self._account(raw) for raw in await self._request("GET", "accounts")]
+            return [
+                await self._account(raw)
+                for raw in await self._request("GET", "accounts")
+                if raw["isAuthorized"]
+            ]
 
     async def hourly_usage(self, meter: Meter, start: date, end: date) -> dict[datetime, float]:
         """Return the kWh of every hour that UTE has, from start to end, both included."""
