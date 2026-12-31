@@ -3,9 +3,9 @@
     "step": {
       "user": {
         "title": "Iniciar sesión en UTE",
-        "description": "Usá el documento y la contraseña que tenés para la app de UTE. ID Uruguay no funciona. Home Assistant guarda la contraseña sin cifrar, como en la mayoría de las integraciones.",
+        "description": "Usá el usuario y la contraseña que tenés para la app de UTE. El usuario es tu cédula, o el RUT si es una empresa, sin puntos ni guiones. ID Uruguay no funciona. Home Assistant guarda la contraseña sin cifrar, como en la mayoría de las integraciones.",
         "data": {
-          "username": "Documento",
+          "username": "Cédula o RUT",
           "password": "Contraseña de UTE"
         }
       },
@@ -18,7 +18,7 @@
       }
     },
     "error": {
-      "invalid_auth": "UTE no acepta este documento y contraseña.",
+      "invalid_auth": "UTE no acepta este usuario y contraseña.",
       "cannot_connect": "No se puede conectar con UTE. Probá más tarde."
     },
     "abort": {

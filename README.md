@@ -41,8 +41,9 @@ Needs Home Assistant 2026.12 or newer.
 1. In [HACS](https://hacs.xyz/), open **⋮ > Custom repositories** and add `https://github.com/oxyc/ha-ute-usage` as an
    **Integration**.
 2. Download **UTE Usage** and restart Home Assistant.
-3. Go to **Settings > Devices & services > Add integration**, choose **UTE Usage** and sign in with the document number
-   and password you have for UTE's app. ID Uruguay doesn't work.
+3. Go to **Settings > Devices & services > Add integration**, choose **UTE Usage** and sign in with the user name and
+   password you have for UTE's app. The user name is your cédula, or the RUT for a company, without dots or dashes. ID
+   Uruguay doesn't work.
 4. Go to **Settings > Dashboards > Energy** and add all three **UTE … punta**, **llano** and **valle** as grid
    consumption.
 
