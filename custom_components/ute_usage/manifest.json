@@ -1,0 +1,12 @@
+{
+  "domain": "ute_usage",
+  "name": "UTE Usage",
+  "codeowners": ["@oxyc"],
+  "config_flow": true,
+  "dependencies": ["recorder"],
+  "documentation": "https://github.com/oxyc/ha-ute-usage",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/oxyc/ha-ute-usage/issues",
+  "version": "1.0.0"
+}

@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to UTE",
+        "description": "Use the document number and password you have for UTE's app. ID Uruguay doesn't work. Home Assistant stores the password unencrypted, like for most integrations.",
+        "data": {
+          "username": "Document number",
+          "password": "UTE password"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to UTE again",
+        "description": "UTE no longer accepts the password.",
+        "data": {
+          "password": "UTE password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "UTE doesn't accept this document number and password.",
+      "cannot_connect": "UTE can't be reached. Try again later."
+    },
+    "abort": {
+      "already_configured": "This login is already set up.",
+      "reauth_successful": "The new password works."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "used_this_period": {
+        "name": "Used this period",
+        "state_attributes": { "since": { "name": "Since" } }
+      },
+      "cost_this_period": {
+        "name": "Cost this period",
+        "state_attributes": { "since": { "name": "Since" } }
+      }
+    }
+  }
+}
