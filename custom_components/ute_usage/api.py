@@ -10,7 +10,13 @@ from datetime import date, datetime, timedelta
 import json
 from typing import Any
 
-from aiohttp import BasicAuth, ClientError, ClientResponseError, ClientSession, ClientTimeout
+from aiohttp import (
+    ClientError,
+    ClientResponseError,
+    ClientSession,
+    ClientTimeout,
+    encode_basic_auth,
+)
 
 API = "https://rocme.ute.com.uy/customersapp"
 LOGIN = "https://identityserver.ute.com.uy/connect/token"
@@ -87,7 +93,7 @@ class UteClient:
             # can't be sent anywhere else.
             async with self._session.post(
                 LOGIN,
-                auth=BasicAuth(app["client"], app["secret"]),
+                headers={"Authorization": encode_basic_auth(app["client"], app["secret"])},
                 data={
                     "grant_type": "password",
                     "username": self._username,
