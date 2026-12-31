@@ -7,8 +7,6 @@ Shows your own electricity use hour by hour in Home Assistant's Energy dashboard
 separado en punta, llano y valle. Necesita un medidor inteligente y tu contraseña de la app de UTE. La integración
 está traducida.*
 
-> **Not released yet:** it passes its tests, but hasn't been tried with a real account.
-
 Works when UTE's app shows hourly bars under **Mi consumo**, which means that you have a smart meter.
 
 ## What you get
@@ -43,7 +41,8 @@ Needs Home Assistant 2026.12 or newer.
 2. Download **UTE Usage** and restart Home Assistant.
 3. Go to **Settings > Devices & services > Add integration**, choose **UTE Usage** and sign in with the user name and
    password you have for UTE's app. The user name is your cédula, or the RUT for a company, without dots or dashes. ID
-   Uruguay doesn't work.
+   Uruguay doesn't work: if you use it for the app,
+   [create a UTE password](https://identityserver.ute.com.uy/Account/Register) first.
 4. Go to **Settings > Dashboards > Energy** and add all three **UTE … punta**, **llano** and **valle** as grid
    consumption.
 

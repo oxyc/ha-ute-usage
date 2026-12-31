@@ -36,8 +36,8 @@ URUGUAY = timezone(timedelta(hours=-3))
 HISTORY = timedelta(days=365)
 # UTE can fill in or correct hours later, so the last days are always read again
 REREAD = timedelta(days=7)
-# UTE answers a month of hours in one request
-STEP = timedelta(days=30)
+# UTE needs up to a second for each day, so a request for many days could time out
+STEP = timedelta(days=10)
 
 type UsageConfigEntry = ConfigEntry[UsageCoordinator]
 
@@ -69,7 +69,7 @@ class UsageCoordinator(DataUpdateCoordinator[dict[str, Account]]):
             raise ConfigEntryAuthFailed(str(err)) from err
         except UteError as err:
             raise UpdateFailed(str(err)) from err
-        # UTE needs about 10 seconds for a month of hours, so the first year takes minutes
+        # The first year takes minutes
         self.config_entry.async_create_background_task(
             self.hass, self._import_all(accounts), f"{DOMAIN} hourly usage"
         )
