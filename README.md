@@ -36,8 +36,8 @@ These are the bands of *triple horario*, but you get them on every tariff, so yo
 
 Needs Home Assistant 2026.12 or newer.
 
-1. In [HACS](https://hacs.xyz/), open **⋮ > Custom repositories** and add `https://github.com/oxyc/ha-ute-usage` as an
-   **Integration**.
+1. In **Settings > Marketplace** (formerly HACS), choose **Add from link** and paste
+   `https://github.com/oxyc/ha-ute-usage`. It asks you to connect a GitHub account.
 2. Download **UTE Usage** and restart Home Assistant.
 3. Go to **Settings > Devices & services > Add integration**, choose **UTE Usage** and sign in with the user name and
    password you have for UTE's app. The user name is your cédula, or the RUT for a company, without dots or dashes. ID
